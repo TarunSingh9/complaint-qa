@@ -1,143 +1,64 @@
-Complaint-QA System
-?? Overview
+# ?? Complaint-QA
 
-Complaint-QA is a Python-based project that ingests complaint records from Excel into a MySQL database, performs data analysis, and allows users to query issues directly from the terminal.
+## ?? Overview
+**Complaint-QA** is a Python-based project that ingests **complaints data from Excel** and stores it in **MySQL** for structured analysis.  
+It also provides **NLP-powered Q&A** and **search functionality** to quickly identify similar issues and suggest rule-based solutions.
 
-The system is designed to streamline complaint management by:
+---
 
-Collecting structured complaints from Excel files.
+## ?? Features
+- ?? **Excel ? MySQL ingestion** using `pandas` & SQL execution.  
+- ?? **Natural Language Processing (NLP)** for text understanding.  
+- ? **Question & Answer system** to query complaints.  
+- ?? **Search with TF-IDF + Cosine Similarity** for relevant complaint matching.  
+- ? **Rule-based suggestions** for common complaint resolutions.  
+- ??? **Feedback loop** for continuous improvement of the model.  
 
-Storing them in a relational database for persistence and retrieval.
+---
 
-Allowing flexible search over Issue and Comment fields using SQL queries.
-
-Supporting both keyword search (LIKE) and full-text search (MySQL MATCH...AGAINST).
-
-This enables engineers and operators to quickly find past complaints, identify patterns, and retrieve solutions efficiently.
-
-?? Features
-
-Excel ? MySQL ingestion via src/ingest/load_excel.py.
-
-Configurable database connection using src/utils/config.py.
-
-Modular architecture (ingest, qa, search, nlp) for future expansion.
-
-Query interface that allows searching by plant name, issue keywords, or comments.
-
-Full-text search support for scalable, fast complaint lookup.
-
-??? Technologies Used
-
-Python 3.10+ ? Core programming language.
-
-PyCharm ? Development environment.
-
-MySQL 8.x ? Database for complaint storage & search.
-
-Pandas ? For reading Excel complaint sheets.
-
-Dapper-like custom SQL helpers (via db.py) for executing SQL queries.
-
-SQL (MySQL) ? For search, filtering, and reporting.
-
-??? Project Structure
+## ?? Project Structure
 complaint-qa/
-¦-- data/                  # Raw complaint Excel files
-¦-- src/
-¦   +-- ingest/            # Excel ingestion (load_excel.py)
-¦   +-- qa/                # Query/Answer logic
-¦   +-- search/            # Search functions (LIKE, FULLTEXT)
-¦   +-- utils/             # Config & database connection
-¦   +-- main.py            # Entry point (future CLI/terminal queries)
-¦-- requirements.txt       # Python dependencies
+│── data/ # Sample or raw Excel data
+│── jobs/ # Batch processing jobs
+│── sql/ # SQL scripts for schema & queries
+│── src/
+│ ├── api/ # API integration layer
+│ ├── ingest/ # Data ingestion (Excel → MySQL)
+│ │ └── load_excel.py
+│ ├── nlp/ # NLP utilities
+│ ├── qa/ # Q&A system logic
+│ ├── search/ # Search + similarity engine
+│ ├── utils/ # Helper utilities (config, db, etc.)
+│ └── main.py # Entry point
+│── requirements.txt # Python dependencies
+│── README.md # Project documentation
 
-? Installation & Setup
 
-Clone repository
+---
 
-git clone https://github.com/yourusername/complaint-qa.git
+## ?? Installation
+
+### 1?? Clone the Repository
+```sh
+git clone https://github.com/TarunSingh9/complaint-qa.git
 cd complaint-qa
-
-
-Create virtual environment
-
-python -m venv .venv
-source .venv/bin/activate   # Linux/Mac
-.venv\Scripts\activate      # Windows
-
-
-Install dependencies
-
+3?? Install Dependencies
 pip install -r requirements.txt
 
 
-Set up MySQL database
+Usage
+Run the Ingestion Script
+python src/ingest/load_excel.py
 
-CREATE DATABASE complaintdb;
-USE complaintdb;
+Run the Main Application
+python src/main.py
 
-CREATE TABLE plants (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  plant_code VARCHAR(50),
-  plant_name VARCHAR(255)
-);
+?? License
 
-CREATE TABLE complaints (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  plant_id INT,
-  issue TEXT,
-  comment TEXT,
-  FOREIGN KEY (plant_id) REFERENCES plants(id)
-);
+This project is licensed under the MIT License – feel free to use and modify it.
 
-?? Load Complaints from Excel
+---
 
-Place your Excel file inside the data/ folder, then run:
+?? This is in **GitHub standard Markdown format** (with headings `#`, sub-headings `##`, highlights `**bold**`, and emojis for clarity).  
 
-python -m src.ingest.load_excel
-
-
-This script will parse the Excel sheet and insert rows into the complaints table.
-
-?? Querying the Complaints
-
-Examples:
-
-Find latest complaints for a plant:
-SELECT c.id, p.plant_name, c.issue, c.comment
-FROM complaints c
-JOIN plants p ON c.plant_id = p.id
-WHERE p.plant_name = 'Bhopal'
-ORDER BY c.id DESC
-LIMIT 5;
-
-Search both Issue and Comment:
-SELECT c.id, p.plant_name, c.issue, c.comment
-FROM complaints c
-JOIN plants p ON p.id=c.plant_id
-WHERE (c.issue LIKE '%unable%' AND c.issue LIKE '%ping%')
-   OR (c.comment LIKE '%unable%' AND c.comment LIKE '%ping%');
-
-Fulltext search (faster for big data):
-ALTER TABLE complaints
-  ADD FULLTEXT ft_issue(issue),
-  ADD FULLTEXT ft_comment(comment);
-
-SELECT c.id, p.plant_name, c.issue, c.comment,
-       MATCH(c.issue, c.comment) AGAINST ('+unable +ping' IN BOOLEAN MODE) AS score
-FROM complaints c
-JOIN plants p ON p.id = c.plant_id
-WHERE MATCH(c.issue, c.comment) AGAINST ('+unable +ping' IN BOOLEAN MODE)
-ORDER BY score DESC
-LIMIT 5;
-
-? Problem Solved
-
-Manual complaint records are often stuck in Excel files ? now stored in MySQL.
-
-Engineers need quick search over past issues ? now supported with LIKE & FULLTEXT search.
-
-Comment column provides ready solutions, enabling a Q&A style retrieval system.
-
-Foundation for future AI/NLP-powered complaint search and automated suggestions.
+Would you like me to also include a **badge section** (Python version, license, stars, forks) at the top, so your repo looks more professional on GitHub?

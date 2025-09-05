@@ -1,18 +1,18 @@
 #  Complaint-QA
 
-## ?? Overview
+##  Overview
 **Complaint-QA** is a Python-based project that ingests **complaints data from Excel** and stores it in **MySQL** for structured analysis.  
 It also provides **NLP-powered Q&A** and **search functionality** to quickly identify similar issues and suggest rule-based solutions.
 
 ---
 
 ##  Features
-- ?? **Excel ? MySQL ingestion** using `pandas` & SQL execution.  
-- ?? **Natural Language Processing (NLP)** for text understanding.  
-- ? **Question & Answer system** to query complaints.  
-- ?? **Search with TF-IDF + Cosine Similarity** for relevant complaint matching.  
-- ? **Rule-based suggestions** for common complaint resolutions.  
-- ??? **Feedback loop** for continuous improvement of the model.  
+- **Excel  MySQL ingestion** using `pandas` & SQL execution.  
+-  **Natural Language Processing (NLP)** for text understanding.  
+-  **Question & Answer system** to query complaints.  
+-  **Search with TF-IDF + Cosine Similarity** for relevant complaint matching.  
+-  **Rule-based suggestions** for common complaint resolutions.  
+-  **Feedback loop** for continuous improvement of the model.  
 
 ---
 
@@ -42,7 +42,7 @@ complaint-qa/
 ```sh
 git clone https://github.com/TarunSingh9/complaint-qa.git
 cd complaint-qa
-3?? Install Dependencies
+3 Install Dependencies
 pip install -r requirements.txt
 
 
@@ -53,12 +53,12 @@ python src/ingest/load_excel.py
 Run the Main Application
 python src/main.py
 
-?? License
+ License
 
 This project is licensed under the MIT License – feel free to use and modify it.
 
 ---
 
-?? This is in **GitHub standard Markdown format** (with headings `#`, sub-headings `##`, highlights `**bold**`, and emojis for clarity).  
+This is in **GitHub standard Markdown format** (with headings `#`, sub-headings `##`, highlights `**bold**`, and emojis for clarity).  
 
 Would you like me to also include a **badge section** (Python version, license, stars, forks) at the top, so your repo looks more professional on GitHub?

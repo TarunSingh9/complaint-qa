@@ -1,4 +1,4 @@
-# ?? Complaint-QA
+#  Complaint-QA
 
 ## ?? Overview
 **Complaint-QA** is a Python-based project that ingests **complaints data from Excel** and stores it in **MySQL** for structured analysis.  
@@ -6,7 +6,7 @@ It also provides **NLP-powered Q&A** and **search functionality** to quickly ide
 
 ---
 
-## ?? Features
+##  Features
 - ?? **Excel ? MySQL ingestion** using `pandas` & SQL execution.  
 - ?? **Natural Language Processing (NLP)** for text understanding.  
 - ? **Question & Answer system** to query complaints.  
@@ -16,7 +16,7 @@ It also provides **NLP-powered Q&A** and **search functionality** to quickly ide
 
 ---
 
-## ?? Project Structure
+##  Project Structure
 complaint-qa/
 │── data/ # Sample or raw Excel data
 │── jobs/ # Batch processing jobs
@@ -36,9 +36,9 @@ complaint-qa/
 
 ---
 
-## ?? Installation
+##  Installation
 
-### 1?? Clone the Repository
+### 1 Clone the Repository
 ```sh
 git clone https://github.com/TarunSingh9/complaint-qa.git
 cd complaint-qa
